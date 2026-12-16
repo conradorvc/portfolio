@@ -2,22 +2,22 @@
    Variáveis e Paleta (Opção 3 Acessível)
    ========================= */
 :root {
-  --bg-principal: #0F1115;      /* Grafite escuro fosco */
-  --bg-superficie: #181B22;     /* Cartões e blocos */
-  --bg-elevado: #202430;        /* Destaque sutil em superfícies */
-  --borda-sutil: #2E3446;       /* Bordas visíveis sem pesar */
+  --bg-principal: #0F1115;
+  --bg-superficie: #181B22;
+  --bg-elevado: #202430;
+  --borda-sutil: #2E3446;
 
-  --texto-principal: #EEF2F7;   /* Cinza-gelo claro e confortável */
-  --texto-secundario: #B8C0D0;  /* Cinza suave com boa legibilidade */
+  --texto-principal: #EEF2F7;
+  --texto-secundario: #B8C0D0;
 
-  --roxo-destaque: #6D28D9;     /* Roxo forte para botão com texto claro */
-  --roxo-hover: #5B21B6;        /* Hover do botão principal */
-  --lavanda-acento: #C4B5FD;    /* Lavanda clara para links/tags/foco */
-  --texto-sobre-roxo: #FFFFFF;  /* Alto contraste em botões roxos */
+  --roxo-destaque: #6D28D9;
+  --roxo-hover: #5B21B6;
+  --lavanda-acento: #C4B5FD;
+  --texto-sobre-roxo: #FFFFFF;
 
   --raio-borda: 10px;
   --largura-maxima: 1100px;
-  --espaco-secao: clamp(3.2rem, 6vw, 5rem);
+  --espaco-secao: clamp(3rem, 5.5vw, 4.5rem);
 }
 
 /* =========================
@@ -30,7 +30,7 @@
 }
 
 html {
-  font-size: 100%; /* Respeita o tamanho de fonte configurado no navegador */
+  font-size: 100%;
   scroll-behavior: smooth;
 }
 
@@ -43,12 +43,6 @@ body {
   color: var(--texto-principal);
 }
 
-img,
-svg {
-  display: block;
-  max-width: 100%;
-}
-
 a {
   color: var(--lavanda-acento);
   text-decoration: underline;
@@ -59,14 +53,12 @@ a:hover {
   color: #DDD6FE;
 }
 
-/* Foco visível obrigatório para navegação por teclado */
 :focus-visible {
   outline: 3px solid var(--lavanda-acento);
   outline-offset: 3px;
   border-radius: 4px;
 }
 
-/* Link de pular direto para o conteúdo */
 .pular-conteudo {
   position: absolute;
   left: -9999px;
@@ -82,6 +74,18 @@ a:hover {
 .pular-conteudo:focus {
   left: 1rem;
   top: 1rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* =========================
@@ -109,17 +113,10 @@ a:hover {
   gap: 1rem;
 }
 
-.marca {
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: var(--texto-principal);
-  text-decoration: none;
-}
-
 .menu-principal {
   display: flex;
   flex-wrap: wrap;
-  gap: 1.25rem;
+  gap: 1.5rem;
 }
 
 .menu-principal a {
@@ -191,57 +188,65 @@ a:hover {
 }
 
 /* =========================
-   Seções e Cartões
+   Hero e Cabeçalhos Internos
    ========================= */
-.hero {
-  padding-block: clamp(3.5rem, 8vw, 6rem);
+.hero,
+.cabecalho-pagina {
+  padding-block: clamp(3rem, 7vw, 5rem);
   border-bottom: 1px solid var(--borda-sutil);
 }
 
-.etiqueta {
-  display: inline-block;
-  margin: 0 0 0.75rem;
-  padding: 0.25rem 0.75rem;
-  border-radius: 999px;
-  background-color: var(--bg-superficie);
-  border: 1px solid var(--borda-sutil);
-  color: var(--lavanda-acento);
-  font-size: 0.875rem;
+.nome-destaque {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.25rem, 2.3vw, 1.55rem);
   font-weight: 600;
+  color: var(--lavanda-acento);
+  letter-spacing: 0.01em;
 }
 
-.hero h1 {
+.hero h1,
+.cabecalho-pagina h1 {
   margin: 0 0 1rem;
-  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  font-size: clamp(2rem, 4.5vw, 3.1rem);
   line-height: 1.15;
   letter-spacing: -0.02em;
 }
 
 .subtitulo {
-  margin: 0 0 2rem;
+  margin: 0;
   max-width: 65ch;
   color: var(--texto-secundario);
-  font-size: 1.1rem;
+  font-size: 1.08rem;
 }
 
 .acoes-hero {
+  margin-top: 2rem;
   display: flex;
   flex-wrap: wrap;
   gap: 0.9rem;
 }
 
+/* =========================
+   Seções, Grades e Cartões
+   ========================= */
 .secao {
   padding-block: var(--espaco-secao);
 }
 
+.secao-alternada {
+  background-color: var(--bg-superficie);
+  border-top: 1px solid var(--borda-sutil);
+  border-bottom: 1px solid var(--borda-sutil);
+}
+
 .secao h2 {
-  margin: 0 0 0.6rem;
-  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  margin: 0 0 1.25rem;
+  font-size: clamp(1.45rem, 2.8vw, 2rem);
   line-height: 1.25;
 }
 
 .descricao-secao {
-  margin: 0 0 2rem;
+  margin: -0.6rem 0 2rem;
   color: var(--texto-secundario);
   max-width: 65ch;
 }
@@ -249,6 +254,12 @@ a:hover {
 .grade-cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.grade-dupla {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 1.5rem;
 }
 
@@ -263,8 +274,18 @@ a:hover {
   gap: 1rem;
 }
 
+.secao-alternada .card {
+  background-color: var(--bg-principal);
+}
+
+.card-projeto {
+  gap: 1.5rem;
+}
+
 .tag-card {
+  display: inline-block;
   align-self: flex-start;
+  margin-bottom: 0.65rem;
   font-size: 0.8rem;
   font-weight: 600;
   color: var(--lavanda-acento);
@@ -275,14 +296,21 @@ a:hover {
 }
 
 .card h3 {
-  margin: 0;
-  font-size: 1.25rem;
+  margin: 0 0 0.5rem;
+  font-size: 1.2rem;
   line-height: 1.3;
+  word-break: break-word;
 }
 
 .card p {
   margin: 0;
   color: var(--texto-secundario);
+}
+
+.acoes-card {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
 }
 
 .link-texto {
@@ -294,27 +322,51 @@ a:hover {
   text-decoration: underline;
 }
 
-/* Faixa de currículo antes do rodapé */
-.faixa-curriculo {
-  background-color: var(--bg-superficie);
-  border-top: 1px solid var(--borda-sutil);
-  border-bottom: 1px solid var(--borda-sutil);
+.lista-limpa {
+  margin: 0;
+  padding-left: 1.15rem;
+  color: var(--texto-secundario);
+  display: grid;
+  gap: 0.4rem;
 }
 
-.faixa-curriculo-conteudo {
+/* =========================
+   Experiência Profissional
+   ========================= */
+.lista-experiencia {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.item-experiencia {
+  background-color: var(--bg-superficie);
+  border: 1px solid var(--borda-sutil);
+  border-radius: var(--raio-borda);
+  padding: 1.5rem;
+}
+
+.topo-experiencia {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 1.5rem;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
 }
 
-.faixa-texto {
-  max-width: 60ch;
+.topo-experiencia h3 {
+  margin: 0;
+  font-size: 1.15rem;
 }
 
-.faixa-texto p {
-  margin: 0.35rem 0 0;
+.periodo {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--lavanda-acento);
+}
+
+.item-experiencia p {
+  margin: 0;
   color: var(--texto-secundario);
 }
 
@@ -322,6 +374,7 @@ a:hover {
    Rodapé
    ========================= */
 .rodape {
+  border-top: 1px solid var(--borda-sutil);
   padding-block: 2rem;
   color: var(--texto-secundario);
   font-size: 0.925rem;
