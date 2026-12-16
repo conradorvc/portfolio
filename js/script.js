@@ -1,16 +1,16 @@
 (function () {
-  const botaoCopiar = document.getElementById("btn-copiar-email");
+  const botaoCopiarEmail = document.getElementById("btn-copiar-email");
   const avisoStatus = document.getElementById("status-email");
 
-  if (!botaoCopiar || !avisoStatus) return;
+  if (!botaoCopiarEmail || !avisoStatus) return;
 
-  botaoCopiar.addEventListener("click", async function () {
-    const email = botaoCopiar.getAttribute("data-email");
+  botaoCopiarEmail.addEventListener("click", async function () {
+    const email = botaoCopiarEmail.getAttribute("data-email");
     if (!email) return;
 
     try {
       await navigator.clipboard.writeText(email);
-      avisoStatus.textContent = "E-mail copiado para a área de transferência.";
+      avisoStatus.textContent = "E-mail copiado!";
     } catch (erro) {
       const campoTemp = document.createElement("textarea");
       campoTemp.value = email;
@@ -21,7 +21,7 @@
       campoTemp.select();
       document.execCommand("copy");
       document.body.removeChild(campoTemp);
-      avisoStatus.textContent = "E-mail copiado.";
+      avisoStatus.textContent = "E-mail copiado!";
     }
   });
 })();

@@ -15,9 +15,6 @@
   --raio-borda: 10px;
   --largura-maxima: 1100px;
   --espaco-secao: clamp(2.75rem, 5vw, 4.25rem);
-
-  /* Se quiser testar uma imagem de fundo no futuro, basta colocar o caminho em --imagem-fundo-hero */
-  --imagem-fundo-hero: none;
 }
 
 *,
@@ -183,18 +180,16 @@ a:hover {
   position: relative;
 }
 
-/* Camada suave de leitura caso uma imagem de fundo seja ativada no hero */
 .hero-area-destaque {
-  background-image:
+  background:
     linear-gradient(
       95deg,
-      rgba(15, 17, 21, 0.92) 0%,
-      rgba(15, 17, 21, 0.82) 55%,
-      rgba(15, 17, 21, 0.72) 100%
+      rgba(15, 17, 21, 0.86) 0%,
+      rgba(15, 17, 21, 0.72) 55%,
+      rgba(15, 17, 21, 0.52) 100%
     ),
-    var(--imagem-fundo-hero);
-  background-size: cover;
-  background-position: center;
+    radial-gradient(circle at 82% 25%, rgba(196, 181, 253, 0.16), transparent 45%),
+    url("./assets/herofundo.png") center/cover no-repeat;
 }
 
 .nome-destaque {
@@ -315,6 +310,7 @@ a:hover {
   min-height: 1.25rem;
   font-size: 0.9rem;
   color: var(--lavanda-acento);
+  margin: 0;
 }
 
 .link-texto {
