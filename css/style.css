@@ -1,0 +1,369 @@
+/* =========================
+   Variáveis e Paleta (Opção 3 Acessível)
+   ========================= */
+:root {
+  --bg-principal: #0F1115;      /* Grafite escuro fosco */
+  --bg-superficie: #181B22;     /* Cartões e blocos */
+  --bg-elevado: #202430;        /* Destaque sutil em superfícies */
+  --borda-sutil: #2E3446;       /* Bordas visíveis sem pesar */
+
+  --texto-principal: #EEF2F7;   /* Cinza-gelo claro e confortável */
+  --texto-secundario: #B8C0D0;  /* Cinza suave com boa legibilidade */
+
+  --roxo-destaque: #6D28D9;     /* Roxo forte para botão com texto claro */
+  --roxo-hover: #5B21B6;        /* Hover do botão principal */
+  --lavanda-acento: #C4B5FD;    /* Lavanda clara para links/tags/foco */
+  --texto-sobre-roxo: #FFFFFF;  /* Alto contraste em botões roxos */
+
+  --raio-borda: 10px;
+  --largura-maxima: 1100px;
+  --espaco-secao: clamp(3.2rem, 6vw, 5rem);
+}
+
+/* =========================
+   Reset e Base Acessível
+   ========================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%; /* Respeita o tamanho de fonte configurado no navegador */
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
+  background-color: var(--bg-principal);
+  color: var(--texto-principal);
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--lavanda-acento);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: #DDD6FE;
+}
+
+/* Foco visível obrigatório para navegação por teclado */
+:focus-visible {
+  outline: 3px solid var(--lavanda-acento);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Link de pular direto para o conteúdo */
+.pular-conteudo {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--lavanda-acento);
+  color: #0F1115;
+  font-weight: 700;
+  padding: 0.75rem 1.25rem;
+  z-index: 1000;
+  text-decoration: none;
+}
+
+.pular-conteudo:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+/* =========================
+   Layout Utilitário
+   ========================= */
+.container {
+  width: min(100% - 2rem, var(--largura-maxima));
+  margin-inline: auto;
+}
+
+/* =========================
+   Cabeçalho e Navegação
+   ========================= */
+.topo {
+  background-color: var(--bg-superficie);
+  border-bottom: 1px solid var(--borda-sutil);
+  padding-block: 1rem;
+}
+
+.topo-conteudo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.marca {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--texto-principal);
+  text-decoration: none;
+}
+
+.menu-principal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.menu-principal a {
+  color: var(--texto-secundario);
+  text-decoration: none;
+  font-weight: 500;
+  padding-block: 0.25rem;
+  border-bottom: 2px solid transparent;
+}
+
+.menu-principal a:hover,
+.menu-principal a[aria-current="page"] {
+  color: var(--texto-principal);
+  border-bottom-color: var(--lavanda-acento);
+}
+
+/* =========================
+   Botões
+   ========================= */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--raio-borda);
+  font-weight: 600;
+  font-size: 0.975rem;
+  text-decoration: none;
+  border: 2px solid transparent;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.botao-primario {
+  background-color: var(--roxo-destaque);
+  color: var(--texto-sobre-roxo);
+  border-color: var(--lavanda-acento);
+}
+
+.botao-primario:hover {
+  background-color: var(--roxo-hover);
+  color: var(--texto-sobre-roxo);
+}
+
+.botao-secundario {
+  background-color: var(--bg-superficie);
+  color: var(--texto-principal);
+  border-color: var(--borda-sutil);
+}
+
+.botao-secundario:hover {
+  background-color: var(--bg-elevado);
+  border-color: var(--lavanda-acento);
+  color: var(--texto-principal);
+}
+
+.botao-curriculo {
+  background-color: transparent;
+  color: var(--lavanda-acento);
+  border-color: var(--lavanda-acento);
+  padding: 0.55rem 1rem;
+  font-size: 0.925rem;
+}
+
+.botao-curriculo:hover {
+  background-color: var(--roxo-destaque);
+  color: var(--texto-sobre-roxo);
+  border-color: var(--lavanda-acento);
+}
+
+/* =========================
+   Seções e Cartões
+   ========================= */
+.hero {
+  padding-block: clamp(3.5rem, 8vw, 6rem);
+  border-bottom: 1px solid var(--borda-sutil);
+}
+
+.etiqueta {
+  display: inline-block;
+  margin: 0 0 0.75rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background-color: var(--bg-superficie);
+  border: 1px solid var(--borda-sutil);
+  color: var(--lavanda-acento);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.hero h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.subtitulo {
+  margin: 0 0 2rem;
+  max-width: 65ch;
+  color: var(--texto-secundario);
+  font-size: 1.1rem;
+}
+
+.acoes-hero {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.secao {
+  padding-block: var(--espaco-secao);
+}
+
+.secao h2 {
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  line-height: 1.25;
+}
+
+.descricao-secao {
+  margin: 0 0 2rem;
+  color: var(--texto-secundario);
+  max-width: 65ch;
+}
+
+.grade-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  background-color: var(--bg-superficie);
+  border: 1px solid var(--borda-sutil);
+  border-radius: var(--raio-borda);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.tag-card {
+  align-self: flex-start;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--lavanda-acento);
+  background-color: var(--bg-elevado);
+  border: 1px solid var(--borda-sutil);
+  padding: 0.2rem 0.65rem;
+  border-radius: 6px;
+}
+
+.card h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+.card p {
+  margin: 0;
+  color: var(--texto-secundario);
+}
+
+.link-texto {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.link-texto:hover {
+  text-decoration: underline;
+}
+
+/* Faixa de currículo antes do rodapé */
+.faixa-curriculo {
+  background-color: var(--bg-superficie);
+  border-top: 1px solid var(--borda-sutil);
+  border-bottom: 1px solid var(--borda-sutil);
+}
+
+.faixa-curriculo-conteudo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.faixa-texto {
+  max-width: 60ch;
+}
+
+.faixa-texto p {
+  margin: 0.35rem 0 0;
+  color: var(--texto-secundario);
+}
+
+/* =========================
+   Rodapé
+   ========================= */
+.rodape {
+  padding-block: 2rem;
+  color: var(--texto-secundario);
+  font-size: 0.925rem;
+}
+
+.rodape-conteudo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.rodape-conteudo p {
+  margin: 0;
+}
+
+.menu-rodape {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.menu-rodape a {
+  color: var(--texto-secundario);
+  text-decoration: none;
+}
+
+.menu-rodape a:hover {
+  color: var(--lavanda-acento);
+  text-decoration: underline;
+}
+
+/* =========================
+   Preferências de Movimento Reduzido
+   ========================= */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .botao {
+    transition: none;
+  }
+}
