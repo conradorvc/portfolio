@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contato — Conrado Vieira</title>
+  <title>Contato</title>
   <link rel="stylesheet" href="./css/style.css" />
 </head>
 <body>
@@ -27,50 +27,65 @@
   <main id="conteudo-principal">
     <section class="cabecalho-pagina" aria-labelledby="titulo-contato">
       <div class="container">
-        <p class="nome-destaque">Conrado Vieira</p>
-        <h1 id="titulo-contato">Contato &amp; Redes</h1>
+        <h1 id="titulo-contato">Contato</h1>
         <p class="subtitulo">
-          Estou disponível para oportunidades na área de Desenvolvimento Full Stack, projetos web e conversas profissionais. Escolha o canal que preferir.
+          Aberto a conversas, vagas e projetos em diferentes áreas. Escolha o canal que for mais prático para você.
         </p>
       </div>
     </section>
 
     <section class="secao" aria-labelledby="canais-contato">
       <div class="container">
-        <h2 id="canais-contato">Canais Diretos</h2>
+        <h2 id="canais-contato">Canais diretos</h2>
 
         <div class="grade-cards">
           <article class="card">
-            <span class="tag-card">E-mail</span>
-            <h3>conradocavalcantii@gmail.com</h3>
-            <p>Para propostas, vagas e contato formal.</p>
-            <a class="link-texto" href="mailto:conradocavalcantii@gmail.com">Enviar e-mail <span aria-hidden="true">→</span></a>
+            <div>
+              <span class="tag-card">E-mail</span>
+              <h3>conradocavalcantii@gmail.com</h3>
+              <p>Se preferir não abrir programa de e-mail no computador, você pode copiar o endereço com um clique.</p>
+            </div>
+            <div class="acoes-card">
+              <button type="button" class="botao botao-primario" id="btn-copiar-email" data-email="conradocavalcantii@gmail.com">
+                Copiar e-mail
+              </button>
+              <a class="botao botao-secundario" href="mailto:conradocavalcantii@gmail.com">
+                Abrir app de e-mail
+              </a>
+            </div>
+            <p class="status-copia" id="status-email" aria-live="polite"></p>
           </article>
 
           <article class="card">
-            <span class="tag-card">Telefone / WhatsApp</span>
-            <h3>(81) 98847-2835</h3>
-            <p>Recife, Pernambuco — atendimento rápido por mensagem ou ligação.</p>
+            <div>
+              <span class="tag-card">WhatsApp / Telefone</span>
+              <h3>(81) 98847-2835</h3>
+              <p>Mensagem ou ligação direta.</p>
+            </div>
             <a class="link-texto" href="https://wa.me/5581988472835" target="_blank" rel="noopener noreferrer">
-              Conversar no WhatsApp <span aria-hidden="true">→</span>
+              Abrir WhatsApp
             </a>
           </article>
 
           <article class="card">
-            <span class="tag-card">Perfil Profissional</span>
-            <h3>LinkedIn</h3>
-            <p>Histórico completo, conexões e atualizações profissionais.</p>
+            <div>
+              <span class="tag-card">LinkedIn</span>
+              <h3>Perfil profissional</h3>
+              <p>Histórico de experiências e conexões.</p>
+            </div>
             <a class="link-texto" href="https://www.linkedin.com/in/conradocavalcanti" target="_blank" rel="noopener noreferrer">
-              Abrir LinkedIn <span aria-hidden="true">→</span>
+              Abrir LinkedIn
             </a>
           </article>
 
           <article class="card">
-            <span class="tag-card">Repositórios</span>
-            <h3>GitHub</h3>
-            <p>Código-fonte dos meus projetos e estudos em desenvolvimento.</p>
+            <div>
+              <span class="tag-card">GitHub</span>
+              <h3>Projetos e código</h3>
+              <p>Repositórios e estudos publicados.</p>
+            </div>
             <a class="link-texto" href="https://github.com/conradorvc" target="_blank" rel="noopener noreferrer">
-              Abrir GitHub <span aria-hidden="true">→</span>
+              Abrir GitHub
             </a>
           </article>
         </div>
@@ -80,13 +95,13 @@
 
   <footer class="rodape">
     <div class="container rodape-conteudo">
-      <p>Conrado Rafael Vieira Cavalcanti — Desenvolvedor Full Stack</p>
       <nav class="menu-rodape" aria-label="Links do rodapé">
         <a href="index.html">Início</a>
         <a href="sobre.html">Sobre</a>
         <a href="projetos.html">Projetos</a>
         <a href="contato.html">Contato</a>
       </nav>
+      <p class="rodape-nota">Recife, PE</p>
     </div>
   </footer>
 
