@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Projetos</title>
-  <link rel="icon" type="image/jpeg" href="./assets/favicon.png" />
+  <title>Projetos — Conrado Vieira</title>
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
   <link rel="stylesheet" href="./css/style.css" />
 </head>
 <body>
@@ -12,6 +12,10 @@
 
   <header class="topo">
     <div class="container topo-conteudo">
+      <a class="marca-topo" href="index.html" aria-label="Início — Conrado Vieira">
+        <img src="./assets/favicon.png" alt="Logo C em roxo e lilás" class="logo-topo" />
+      </a>
+
       <nav class="menu-principal" aria-label="Navegação principal">
         <a href="index.html">Início</a>
         <a href="sobre.html">Sobre</a>
@@ -26,11 +30,12 @@
   </header>
 
   <main id="conteudo-principal">
-    <section class="cabecalho-pagina" aria-labelledby="titulo-projetos">
+    <section class="cabecalho-pagina hero-area-destaque" aria-labelledby="titulo-projetos">
       <div class="container">
+        <p class="nome-destaque">Portfólio</p>
         <h1 id="titulo-projetos">Projetos</h1>
         <p class="subtitulo">
-          Trabalhos e protótipos desenvolvidos durante meus estudos e projetos práticos.
+          Aplicações e iniciativas desenvolvidas com foco em usabilidade, clareza estrutural e aplicação prática.
         </p>
       </div>
     </section>
@@ -42,36 +47,29 @@
         <div class="grade-dupla">
           <article class="card card-projeto">
             <div>
-              <span class="tag-card">HTML5, CSS3 e JavaScript</span>
-              <h3>Caffved</h3>
+              <span class="tag-card">Aplicação Web</span>
+              <h3>Coffved</h3>
               <p>
-                Site para cafeteria temática com navegação por seções, bebidas, sobremesas, contato e carrinho no front-end.
+                Site desenvolvido para a cafeteria Coffved, com organização de categorias, navegação intuitiva, carrinho de compras e identidade visual própria.
               </p>
             </div>
-
             <div class="acoes-card">
               <a class="botao botao-primario" href="https://conradorvc.github.io/cafeteria/" target="_blank" rel="noopener noreferrer">
-                Ver site ao vivo
-              </a>
-              <a class="botao botao-secundario" href="https://github.com/conradorvc/cafeteria" target="_blank" rel="noopener noreferrer">
-                Repositório no GitHub
+                Visitar Site da Cafeteria
               </a>
             </div>
           </article>
 
           <article class="card card-projeto">
             <div>
-              <span class="tag-card">Gestão de Creche e Protótipo</span>
+              <span class="tag-card">Em Desenvolvimento</span>
               <h3>Zello</h3>
               <p>
-                Projeto voltado à organização da rotina de creche, com visões pensadas para tutor, monitor e administração.
+                Projeto estruturado para apoiar a organização e a gestão operacional de creches, em fase de desenvolvimento.
               </p>
             </div>
-
             <div class="acoes-card">
-              <a class="botao botao-secundario" href="https://github.com/conradorvc" target="_blank" rel="noopener noreferrer">
-                Ver GitHub
-              </a>
+              <span class="tag-card">Em construção</span>
             </div>
           </article>
         </div>
