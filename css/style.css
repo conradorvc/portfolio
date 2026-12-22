@@ -394,7 +394,8 @@ h1 {
 }
 
 .rodape-conteudo {
-  min-height: 72px;
+  min-height: 76px;
+  padding: 20px 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -412,6 +413,7 @@ h1 {
   text-decoration: none;
   color: var(--texto-secundario);
   font-size: 0.9rem;
+  transition: color 0.2s ease;
 }
 
 .menu-rodape a:hover {
@@ -502,15 +504,32 @@ h1 {
     flex: 1 1 140px;
   }
 
-  /* Rodapé com respiro entre links e localização */
+  /* Rodapé mobile: links em grelha/linha limpa e localização separada com divisor */
   .rodape-conteudo {
-    padding: 18px 0;
+    padding: 24px 0 28px;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
   }
 
   .menu-rodape {
-    gap: 12px 18px;
+    width: 100%;
+    justify-content: center;
+    gap: 10px 18px;
+  }
+
+  .menu-rodape a {
+    font-size: 0.88rem;
+    padding: 4px 2px;
+  }
+
+  .rodape-nota {
+    width: 100%;
+    padding-top: 12px;
+    border-top: 1px solid var(--borda);
+    color: var(--lilas);
+    font-size: 0.84rem;
+    letter-spacing: 0.02em;
   }
 }
