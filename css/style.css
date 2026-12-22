@@ -20,6 +20,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
@@ -31,6 +32,7 @@ body {
   color: var(--texto);
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   line-height: 1.6;
+  overflow-x: hidden;
 }
 
 main {
@@ -105,6 +107,7 @@ a {
   display: inline-flex;
   align-items: center;
   text-decoration: none;
+  flex-shrink: 0;
 }
 
 .logo-topo {
@@ -128,6 +131,7 @@ a {
   font-weight: 500;
   padding: 6px 2px;
   border-bottom: 2px solid transparent;
+  white-space: nowrap;
   transition: color 0.2s ease, border-color 0.2s ease;
 }
 
@@ -150,6 +154,7 @@ a {
   text-decoration: none;
   cursor: pointer;
   border: 1px solid transparent;
+  white-space: nowrap;
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
@@ -157,6 +162,7 @@ a {
   background-color: transparent;
   border-color: var(--borda);
   color: var(--texto);
+  flex-shrink: 0;
 }
 
 .botao-curriculo:hover {
@@ -426,12 +432,85 @@ h1 {
 }
 
 @media (max-width: 760px) {
+  .container {
+    padding: 0 16px;
+  }
+
   .grade-dupla {
     grid-template-columns: 1fr;
   }
 
+  /* Mantém logo, links e botão Currículo alinhados sem quebrar em linha órfã */
   .topo-conteudo {
-    padding: 14px 0;
-    flex-wrap: wrap;
+    padding: 10px 0;
+    gap: 10px;
+    flex-wrap: nowrap;
+  }
+
+  .logo-topo {
+    width: 32px;
+    height: 32px;
+  }
+
+  .menu-principal {
+    gap: 10px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .menu-principal::-webkit-scrollbar {
+    display: none;
+  }
+
+  .menu-principal a {
+    font-size: 0.85rem;
+    padding: 4px 0;
+  }
+
+  .botao-curriculo {
+    padding: 7px 10px;
+    font-size: 0.8rem;
+  }
+
+  .hero,
+  .cabecalho-pagina {
+    padding: 44px 0 40px;
+  }
+
+  .secao {
+    padding: 44px 0;
+  }
+
+  /* Botões da home equilibrados: principal em cima, secundários lado a lado */
+  .acoes-hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .acoes-hero > .botao-primario {
+    grid-column: 1 / -1;
+  }
+
+  .acoes-hero .botao {
+    width: 100%;
+  }
+
+  .acoes-card .botao {
+    flex: 1 1 140px;
+  }
+
+  /* Rodapé com respiro entre links e localização */
+  .rodape-conteudo {
+    padding: 18px 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .menu-rodape {
+    gap: 12px 18px;
   }
 }
